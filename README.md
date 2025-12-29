@@ -63,14 +63,29 @@ nvm use
 # 3. Install dependencies
 npm install
 
-# 4. Setup environment variables
-cp .env.example .env
+# 4. Setup PostgreSQL database
+# Make sure PostgreSQL is installed and running
+# On macOS: brew install postgresql@16 && brew services start postgresql@16
+# On Ubuntu: sudo apt-get install postgresql && sudo systemctl start postgresql
+# On Windows: Download and install from https://www.postgresql.org/download/
 
-# 5. Generate and apply database migrations
+# Create a new database (if not exists):
+# psql -U postgres
+# CREATE DATABASE nuxsaas;
+# \q
+
+# 5. Setup environment variables
+cp .env.example .env
+# Edit .env file and configure NUXT_DATABASE_URL:
+# NUXT_DATABASE_URL=postgresql://username:password@localhost:5432/nuxsaas
+# Replace username and password with your PostgreSQL credentials
+# Example: NUXT_DATABASE_URL=postgresql://postgres:postgres@localhost:5432/nuxsaas
+
+# 6. Generate and apply database migrations
 npm run db:generate
 npm run db:migrate
 
-# 6. Start development server
+# 7. Start development server
 npm run dev
 ```
 
