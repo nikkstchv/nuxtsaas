@@ -1,19 +1,5 @@
 <script setup lang="ts">
-interface Tag {
-  id: string
-  title: string
-  key: string
-}
-
-interface Game {
-  id: string
-  key: string
-  slug: string | null
-  title: string
-  shortDescription: string
-  fullDescription: string
-  isActive: boolean
-}
+import type { Game, GameTag, Tag } from '~~/shared/utils/types'
 
 const { t, game } = defineProps<{
   t: TranFunction
@@ -30,6 +16,19 @@ const toast = useToast()
 
 const tags = ref<Tag[]>([])
 const loadingTags = ref(false)
+const submitting = ref(false)
+
+interface SelectOption {
+  label: string
+  value: string
+}
+
+const tagOptions = computed<SelectOption[]>(() => {
+  return tags.value.map(tag => ({
+    label: tag.title || tag.key || '',
+    value: tag.id
+  }))
+})
 
 const schema = z.object({
   key: z.string().min(1, t('games.validation.keyRequired')),
@@ -38,7 +37,10 @@ const schema = z.object({
   shortDescription: z.string().min(1, t('games.validation.shortDescriptionRequired')),
   fullDescription: z.string().min(1, t('games.validation.fullDescriptionRequired')),
   isActive: z.boolean().default(false),
-  tagIds: z.array(z.string()).optional().default([])
+  tagIds: z.array(z.union([
+    z.string(),
+    z.object({ value: z.string(), label: z.string() })
+  ])).optional().default([])
 })
 type Schema = zodOutput<typeof schema>
 
@@ -49,23 +51,30 @@ const state = reactive({
   shortDescription: '',
   fullDescription: '',
   isActive: false,
-  tagIds: [] as string[]
+  tagIds: [] as (string | SelectOption)[]
 })
 
 watch([open, () => game], async ([isOpen, currentGame]) => {
-  if (isOpen) {
+  if (isOpen && currentGame) {
     await loadTags()
-    if (currentGame) {
-      state.key = currentGame.key
-      state.slug = currentGame.slug || ''
-      state.title = currentGame.title
-      state.shortDescription = currentGame.shortDescription
-      state.fullDescription = currentGame.fullDescription
-      state.isActive = currentGame.isActive
-      await loadGameTags(currentGame.id)
-    }
+    state.key = currentGame.key
+    state.slug = currentGame.slug || ''
+    state.title = currentGame.title
+    state.shortDescription = currentGame.shortDescription
+    state.fullDescription = currentGame.fullDescription
+    state.isActive = currentGame.isActive
+    await loadGameTags(currentGame.id)
+  } else if (!isOpen) {
+    // Reset form when modal closes
+    state.key = ''
+    state.slug = ''
+    state.title = ''
+    state.shortDescription = ''
+    state.fullDescription = ''
+    state.isActive = false
+    state.tagIds = []
   }
-}, { immediate: true })
+})
 
 async function loadTags() {
   loadingTags.value = true
@@ -77,10 +86,11 @@ async function loadTags() {
       }
     })
     tags.value = result.data || []
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Failed to load tags:', error)
+    const errorMessage = error instanceof Error ? error.message : t('games.messages.loadTagsError')
     toast.add({
-      title: t('games.messages.loadTagsError'),
+      title: errorMessage,
       color: 'error'
     })
   } finally {
@@ -90,25 +100,53 @@ async function loadTags() {
 
 async function loadGameTags(gameId: string) {
   try {
-    const result = await $fetch<PageData<{ tagId: string }>>('/api/admin/list/gamesTags', {
+    const result = await $fetch<PageData<GameTag>>('/api/admin/list/gamesTags', {
       query: {
         page: 1,
         limit: 1000,
         filter: JSON.stringify([{ col: 'gameId', op: 'eq', v: gameId }])
       }
     })
-    // Map the result - API returns camelCase field names
-    state.tagIds = result.data?.map(item => (item as any).tagId || (item as any).tag_id) || []
-  } catch (error) {
+    // Convert tag IDs to SelectOption objects for USelectMenu
+    const loadedTagIds = result.data?.map(item => item.tagId) || []
+    state.tagIds = loadedTagIds.map((tagId) => {
+      const option = tagOptions.value.find(opt => opt.value === tagId)
+      return option || { value: tagId, label: tagId }
+    }) as any
+  } catch (error: unknown) {
     console.error('Failed to load game tags:', error)
+    const errorMessage = error instanceof Error ? error.message : t('games.messages.loadTagsError')
+    toast.add({
+      title: errorMessage,
+      color: 'error'
+    })
     state.tagIds = []
   }
 }
 
-async function onSubmit({ data }: FormSubmitEvent<Schema>) {
-  if (!game)
+async function onSubmit(event: FormSubmitEvent<Schema>) {
+  if (!game) {
+    toast.add({
+      title: t('games.messages.updateError'),
+      color: 'error'
+    })
     return
+  }
 
+  if (submitting.value) {
+    return
+  }
+
+  const { data } = event
+
+  // Transform tagIds from objects to strings if needed
+  const tagIds = Array.isArray(data.tagIds)
+    ? data.tagIds.map((item: string | { value: string }) =>
+        typeof item === 'string' ? item : item.value
+      )
+    : []
+
+  submitting.value = true
   try {
     const res = await $fetch('/api/admin/update/game', {
       method: 'PUT',
@@ -120,7 +158,7 @@ async function onSubmit({ data }: FormSubmitEvent<Schema>) {
         shortDescription: data.shortDescription,
         fullDescription: data.fullDescription,
         isActive: data.isActive,
-        tagIds: data.tagIds || []
+        tagIds
       }
     })
     if (res.success) {
@@ -131,11 +169,16 @@ async function onSubmit({ data }: FormSubmitEvent<Schema>) {
         color: 'success'
       })
     }
-  } catch (error: any) {
+  } catch (error: unknown) {
+    const errorMessage = (error as { data?: { message?: string }, message?: string })?.data?.message
+      || (error as Error)?.message
+      || t('games.messages.updateError')
     toast.add({
-      title: error.data?.message || error.message || t('games.messages.updateError'),
+      title: errorMessage,
       color: 'error'
     })
+  } finally {
+    submitting.value = false
   }
 }
 
@@ -218,13 +261,11 @@ const onCancel = () => {
         >
           <USelectMenu
             v-model="state.tagIds"
-            :options="tags"
+            :items="tagOptions as any"
             :loading="loadingTags"
             multiple
             searchable
             :placeholder="t('games.form.tagsPlaceholder')"
-            value-attribute="id"
-            option-attribute="title"
             class="w-full"
           />
         </UFormField>
@@ -249,6 +290,8 @@ const onCancel = () => {
           <UButton
             type="submit"
             color="primary"
+            :loading="submitting"
+            :disabled="submitting"
           >
             {{ t('global.page.save') }}
           </UButton>

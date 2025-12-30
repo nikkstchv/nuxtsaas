@@ -1,6 +1,7 @@
 <i18n src="./i18n.json"></i18n>
 
 <script setup lang="ts">
+import type { Game } from '~~/shared/utils/types'
 import CreateGameModal from './components/CreateGameModal.vue'
 import EditGameModal from './components/EditGameModal.vue'
 
@@ -10,20 +11,6 @@ const toast = useToast()
 const isGameModalOpen = ref(false)
 const isEditGameModalOpen = ref(false)
 const selectedGame = ref<Game | null>(null)
-
-interface Game {
-  id: string
-  key: string
-  slug: string | null
-  title: string
-  shortDescription: string
-  fullDescription: string
-  isActive: boolean
-  likesCount: number
-  viewsCount: number
-  createdAt: Date | string
-  updatedAt: Date | string | null
-}
 
 const filters: AdminTableFilter[] = reactive([
   {

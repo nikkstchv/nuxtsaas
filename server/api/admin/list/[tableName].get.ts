@@ -15,7 +15,7 @@ const sortSchema = z.array(
 
 const querySchema = z.object({
   page: z.coerce.number().int().positive().default(1),
-  limit: z.coerce.number().int().positive().max(100).default(20),
+  limit: z.coerce.number().int().positive().max(1000).default(20),
   filter: z.string()
     .transform((str) => {
       try {

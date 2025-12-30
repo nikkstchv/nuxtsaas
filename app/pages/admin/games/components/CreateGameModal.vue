@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { Tag } from '~~/shared/utils/types'
+
 const { t } = defineProps<{
   t: TranFunction
 }>()
@@ -11,14 +13,20 @@ const emit = defineEmits<{
 const open = defineModel('open', { default: false })
 const toast = useToast()
 
-interface Tag {
-  id: string
-  title: string
-  key: string
-}
-
 const tags = ref<Tag[]>([])
 const loadingTags = ref(false)
+
+interface SelectOption {
+  label: string
+  value: string
+}
+
+const tagOptions = computed<SelectOption[]>(() => {
+  return tags.value.map(tag => ({
+    label: tag.title || tag.key || '',
+    value: tag.id
+  }))
+})
 
 const schema = z.object({
   key: z.string().min(1, t('games.validation.keyRequired')),
@@ -27,7 +35,10 @@ const schema = z.object({
   shortDescription: z.string().min(1, t('games.validation.shortDescriptionRequired')),
   fullDescription: z.string().min(1, t('games.validation.fullDescriptionRequired')),
   isActive: z.boolean().default(false),
-  tagIds: z.array(z.string()).optional().default([])
+  tagIds: z.array(z.union([
+    z.string(),
+    z.object({ value: z.string(), label: z.string() })
+  ])).optional().default([])
 })
 type Schema = zodOutput<typeof schema>
 
@@ -58,10 +69,11 @@ async function loadTags() {
       }
     })
     tags.value = result.data || []
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Failed to load tags:', error)
+    const errorMessage = error instanceof Error ? error.message : t('games.messages.loadTagsError')
     toast.add({
-      title: t('games.messages.loadTagsError'),
+      title: errorMessage,
       color: 'error'
     })
   } finally {
@@ -70,6 +82,13 @@ async function loadTags() {
 }
 
 async function onSubmit({ data }: FormSubmitEvent<Schema>) {
+  // Transform tagIds from objects to strings if needed
+  const tagIds = Array.isArray(data.tagIds)
+    ? data.tagIds.map((item: string | { value: string }) =>
+        typeof item === 'string' ? item : item.value
+      )
+    : []
+
   try {
     const res = await $fetch('/api/admin/create/game', {
       method: 'POST',
@@ -80,7 +99,7 @@ async function onSubmit({ data }: FormSubmitEvent<Schema>) {
         shortDescription: data.shortDescription,
         fullDescription: data.fullDescription,
         isActive: data.isActive,
-        tagIds: data.tagIds || []
+        tagIds
       }
     })
     if (res.success) {
@@ -98,9 +117,12 @@ async function onSubmit({ data }: FormSubmitEvent<Schema>) {
         color: 'success'
       })
     }
-  } catch (error: any) {
+  } catch (error: unknown) {
+    const errorMessage = (error as { data?: { message?: string }, message?: string })?.data?.message
+      || (error as Error)?.message
+      || t('games.messages.createError')
     toast.add({
-      title: error.data?.message || error.message || t('games.messages.createError'),
+      title: errorMessage,
       color: 'error'
     })
   }
@@ -185,13 +207,11 @@ const onCancel = () => {
         >
           <USelectMenu
             v-model="state.tagIds"
-            :options="tags"
+            :items="tagOptions as any"
             :loading="loadingTags"
             multiple
             searchable
             :placeholder="t('games.form.tagsPlaceholder')"
-            value-attribute="id"
-            option-attribute="title"
             class="w-full"
           />
         </UFormField>
