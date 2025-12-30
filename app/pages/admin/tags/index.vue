@@ -2,10 +2,14 @@
 
 <script setup lang="ts">
 import CreateTagModal from './components/CreateTagModal.vue'
+import EditTagModal from './components/EditTagModal.vue'
 
 const { t } = useI18n()
 const { refresh } = useAdminTable()
+const toast = useToast()
 const isTagModalOpen = ref(false)
+const isEditTagModalOpen = ref(false)
+const selectedTag = ref<Tag | null>(null)
 
 interface Tag {
   id: string
@@ -54,12 +58,32 @@ const getActionItems = (row: Row<Tag>) => {
       type: 'separator'
     },
     {
+      label: t('global.page.edit'),
+      icon: 'i-lucide-pencil',
+      async onSelect() {
+        selectedTag.value = tag
+        isEditTagModalOpen.value = true
+      }
+    },
+    {
       label: t('global.page.delete'),
       icon: 'i-lucide-trash',
       color: 'error',
       async onSelect() {
-        // TODO: Implement delete functionality
-        console.log('Delete tag:', tag.id)
+        try {
+          await $fetch(`/api/admin/delete/tag/${tag.id}`, { method: 'DELETE' })
+          toast.add({
+            title: t('tags.messages.deleted'),
+            color: 'success'
+          })
+          refresh()
+        } catch (error: any) {
+          console.error('Failed to delete tag:', error)
+          toast.add({
+            title: error.data?.message || error.message || t('tags.messages.deleteError'),
+            color: 'error'
+          })
+        }
       }
     }
   ]
@@ -164,6 +188,12 @@ const fetchData: FetchDataFn<Tag> = async ({ page, limit, sort, filter }) => {
       v-model:open="isTagModalOpen"
       :t="t"
       @created="refresh"
+    />
+    <EditTagModal
+      v-model:open="isEditTagModalOpen"
+      :t="t"
+      :tag="selectedTag"
+      @updated="refresh"
     />
   </NuxtLayout>
 </template>

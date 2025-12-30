@@ -2,10 +2,14 @@
 
 <script setup lang="ts">
 import CreateGameModal from './components/CreateGameModal.vue'
+import EditGameModal from './components/EditGameModal.vue'
 
 const { t } = useI18n()
 const { refresh } = useAdminTable()
+const toast = useToast()
 const isGameModalOpen = ref(false)
+const isEditGameModalOpen = ref(false)
+const selectedGame = ref<Game | null>(null)
 
 interface Game {
   id: string
@@ -57,12 +61,32 @@ const getActionItems = (row: Row<Game>) => {
       type: 'separator'
     },
     {
+      label: t('global.page.edit'),
+      icon: 'i-lucide-pencil',
+      async onSelect() {
+        selectedGame.value = game
+        isEditGameModalOpen.value = true
+      }
+    },
+    {
       label: t('global.page.delete'),
       icon: 'i-lucide-trash',
       color: 'error',
       async onSelect() {
-        // TODO: Implement delete functionality
-        console.log('Delete game:', game.id)
+        try {
+          await $fetch(`/api/admin/delete/game/${game.id}`, { method: 'DELETE' })
+          toast.add({
+            title: t('games.messages.deleted'),
+            color: 'success'
+          })
+          refresh()
+        } catch (error: any) {
+          console.error('Failed to delete game:', error)
+          toast.add({
+            title: error.data?.message || error.message || t('games.messages.deleteError'),
+            color: 'error'
+          })
+        }
       }
     }
   ]
@@ -170,6 +194,12 @@ const fetchData: FetchDataFn<Game> = async ({ page, limit, sort, filter }) => {
       v-model:open="isGameModalOpen"
       :t="t"
       @created="refresh"
+    />
+    <EditGameModal
+      v-model:open="isEditGameModalOpen"
+      :t="t"
+      :game="selectedGame"
+      @updated="refresh"
     />
   </NuxtLayout>
 </template>

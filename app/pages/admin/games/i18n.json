@@ -37,11 +37,16 @@
         "fullDescriptionRequired": "Full description is required"
       },
       "modals": {
-        "createGame": "Create New Game"
+        "createGame": "Create New Game",
+        "editGame": "Edit Game"
       },
       "messages": {
         "created": "Game created successfully",
         "createError": "Failed to create game",
+        "updated": "Game updated successfully",
+        "updateError": "Failed to update game",
+        "deleted": "Game deleted successfully",
+        "deleteError": "Failed to delete game",
         "loadTagsError": "Failed to load tags"
       }
     }
@@ -84,11 +89,16 @@
         "fullDescriptionRequired": "完整描述是必需的"
       },
       "modals": {
-        "createGame": "创建新游戏"
+        "createGame": "创建新游戏",
+        "editGame": "编辑游戏"
       },
       "messages": {
         "created": "游戏创建成功",
         "createError": "创建游戏失败",
+        "updated": "游戏更新成功",
+        "updateError": "更新游戏失败",
+        "deleted": "游戏删除成功",
+        "deleteError": "删除游戏失败",
         "loadTagsError": "加载标签失败"
       }
     }
@@ -131,11 +141,16 @@
         "fullDescriptionRequired": "完全な説明は必須です"
       },
       "modals": {
-        "createGame": "新規ゲーム作成"
+        "createGame": "新規ゲーム作成",
+        "editGame": "ゲーム編集"
       },
       "messages": {
         "created": "ゲームが正常に作成されました",
         "createError": "ゲームの作成に失敗しました",
+        "updated": "ゲームが正常に更新されました",
+        "updateError": "ゲームの更新に失敗しました",
+        "deleted": "ゲームが正常に削除されました",
+        "deleteError": "ゲームの削除に失敗しました",
         "loadTagsError": "タグの読み込みに失敗しました"
       }
     }
@@ -178,11 +193,16 @@
         "fullDescriptionRequired": "La description complète est requise"
       },
       "modals": {
-        "createGame": "Créer un nouveau jeu"
+        "createGame": "Créer un nouveau jeu",
+        "editGame": "Modifier le jeu"
       },
       "messages": {
         "created": "Jeu créé avec succès",
         "createError": "Échec de la création du jeu",
+        "updated": "Jeu modifié avec succès",
+        "updateError": "Échec de la modification du jeu",
+        "deleted": "Jeu supprimé avec succès",
+        "deleteError": "Échec de la suppression du jeu",
         "loadTagsError": "Échec du chargement des tags"
       }
     }

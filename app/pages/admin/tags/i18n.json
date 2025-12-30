@@ -32,11 +32,16 @@
         "descriptionRequired": "Description is required"
       },
       "modals": {
-        "createTag": "Create New Tag"
+        "createTag": "Create New Tag",
+        "editTag": "Edit Tag"
       },
       "messages": {
         "created": "Tag created successfully",
-        "createError": "Failed to create tag"
+        "createError": "Failed to create tag",
+        "updated": "Tag updated successfully",
+        "updateError": "Failed to update tag",
+        "deleted": "Tag deleted successfully",
+        "deleteError": "Failed to delete tag"
       }
     }
   },
@@ -73,11 +78,16 @@
         "descriptionRequired": "描述是必需的"
       },
       "modals": {
-        "createTag": "创建新标签"
+        "createTag": "创建新标签",
+        "editTag": "编辑标签"
       },
       "messages": {
         "created": "标签创建成功",
-        "createError": "创建标签失败"
+        "createError": "创建标签失败",
+        "updated": "标签更新成功",
+        "updateError": "更新标签失败",
+        "deleted": "标签删除成功",
+        "deleteError": "删除标签失败"
       }
     }
   },
@@ -114,11 +124,16 @@
         "descriptionRequired": "説明は必須です"
       },
       "modals": {
-        "createTag": "新規タグ作成"
+        "createTag": "新規タグ作成",
+        "editTag": "タグ編集"
       },
       "messages": {
         "created": "タグが正常に作成されました",
-        "createError": "タグの作成に失敗しました"
+        "createError": "タグの作成に失敗しました",
+        "updated": "タグが正常に更新されました",
+        "updateError": "タグの更新に失敗しました",
+        "deleted": "タグが正常に削除されました",
+        "deleteError": "タグの削除に失敗しました"
       }
     }
   },
@@ -155,11 +170,16 @@
         "descriptionRequired": "La description est requise"
       },
       "modals": {
-        "createTag": "Créer un nouveau tag"
+        "createTag": "Créer un nouveau tag",
+        "editTag": "Modifier le tag"
       },
       "messages": {
         "created": "Tag créé avec succès",
-        "createError": "Échec de la création du tag"
+        "createError": "Échec de la création du tag",
+        "updated": "Tag modifié avec succès",
+        "updateError": "Échec de la modification du tag",
+        "deleted": "Tag supprimé avec succès",
+        "deleteError": "Échec de la suppression du tag"
       }
     }
   }
