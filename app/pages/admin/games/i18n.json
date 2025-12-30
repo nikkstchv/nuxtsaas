@@ -16,6 +16,33 @@
       "filters": {
         "title": "Title",
         "status": "Status"
+      },
+      "actions": {
+        "createGame": "Create Game"
+      },
+      "form": {
+        "key": "Key",
+        "slug": "Slug",
+        "title": "Title",
+        "shortDescription": "Short Description",
+        "fullDescription": "Full Description",
+        "tags": "Tags",
+        "tagsPlaceholder": "Select tags",
+        "isActive": "Active"
+      },
+      "validation": {
+        "keyRequired": "Key is required",
+        "titleRequired": "Title is required",
+        "shortDescriptionRequired": "Short description is required",
+        "fullDescriptionRequired": "Full description is required"
+      },
+      "modals": {
+        "createGame": "Create New Game"
+      },
+      "messages": {
+        "created": "Game created successfully",
+        "createError": "Failed to create game",
+        "loadTagsError": "Failed to load tags"
       }
     }
   },
@@ -36,6 +63,33 @@
       "filters": {
         "title": "标题",
         "status": "状态"
+      },
+      "actions": {
+        "createGame": "创建游戏"
+      },
+      "form": {
+        "key": "键",
+        "slug": "别名",
+        "title": "标题",
+        "shortDescription": "简短描述",
+        "fullDescription": "完整描述",
+        "tags": "标签",
+        "tagsPlaceholder": "选择标签",
+        "isActive": "激活"
+      },
+      "validation": {
+        "keyRequired": "键是必需的",
+        "titleRequired": "标题是必需的",
+        "shortDescriptionRequired": "简短描述是必需的",
+        "fullDescriptionRequired": "完整描述是必需的"
+      },
+      "modals": {
+        "createGame": "创建新游戏"
+      },
+      "messages": {
+        "created": "游戏创建成功",
+        "createError": "创建游戏失败",
+        "loadTagsError": "加载标签失败"
       }
     }
   },
@@ -56,6 +110,33 @@
       "filters": {
         "title": "タイトル",
         "status": "ステータス"
+      },
+      "actions": {
+        "createGame": "ゲーム作成"
+      },
+      "form": {
+        "key": "キー",
+        "slug": "スラッグ",
+        "title": "タイトル",
+        "shortDescription": "短い説明",
+        "fullDescription": "完全な説明",
+        "tags": "タグ",
+        "tagsPlaceholder": "タグを選択",
+        "isActive": "有効"
+      },
+      "validation": {
+        "keyRequired": "キーは必須です",
+        "titleRequired": "タイトルは必須です",
+        "shortDescriptionRequired": "短い説明は必須です",
+        "fullDescriptionRequired": "完全な説明は必須です"
+      },
+      "modals": {
+        "createGame": "新規ゲーム作成"
+      },
+      "messages": {
+        "created": "ゲームが正常に作成されました",
+        "createError": "ゲームの作成に失敗しました",
+        "loadTagsError": "タグの読み込みに失敗しました"
       }
     }
   },
@@ -76,6 +157,33 @@
       "filters": {
         "title": "Titre",
         "status": "Statut"
+      },
+      "actions": {
+        "createGame": "Créer un jeu"
+      },
+      "form": {
+        "key": "Clé",
+        "slug": "Slug",
+        "title": "Titre",
+        "shortDescription": "Description courte",
+        "fullDescription": "Description complète",
+        "tags": "Tags",
+        "tagsPlaceholder": "Sélectionner des tags",
+        "isActive": "Actif"
+      },
+      "validation": {
+        "keyRequired": "La clé est requise",
+        "titleRequired": "Le titre est requis",
+        "shortDescriptionRequired": "La description courte est requise",
+        "fullDescriptionRequired": "La description complète est requise"
+      },
+      "modals": {
+        "createGame": "Créer un nouveau jeu"
+      },
+      "messages": {
+        "created": "Jeu créé avec succès",
+        "createError": "Échec de la création du jeu",
+        "loadTagsError": "Échec du chargement des tags"
       }
     }
   }

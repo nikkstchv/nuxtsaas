@@ -1,8 +1,11 @@
 <i18n src="./i18n.json"></i18n>
 
 <script setup lang="ts">
+import CreateTagModal from './components/CreateTagModal.vue'
+
 const { t } = useI18n()
-useAdminTable()
+const { refresh } = useAdminTable()
+const isTagModalOpen = ref(false)
 
 interface Tag {
   id: string
@@ -134,6 +137,16 @@ const fetchData: FetchDataFn<Tag> = async ({ page, limit, sort, filter }) => {
 
 <template>
   <NuxtLayout name="admin">
+    <template #navRight>
+      <UButton
+        color="neutral"
+        icon="i-lucide-plus"
+        variant="outline"
+        @click="isTagModalOpen = true"
+      >
+        {{ t('tags.actions.createTag') }}
+      </UButton>
+    </template>
     <AdminTable
       ref="table"
       :columns="columns"
@@ -147,5 +160,10 @@ const fetchData: FetchDataFn<Tag> = async ({ page, limit, sort, filter }) => {
         />
       </template>
     </AdminTable>
+    <CreateTagModal
+      v-model:open="isTagModalOpen"
+      :t="t"
+      @created="refresh"
+    />
   </NuxtLayout>
 </template>

@@ -15,6 +15,28 @@
       "filters": {
         "title": "Title",
         "status": "Status"
+      },
+      "actions": {
+        "createTag": "Create Tag"
+      },
+      "form": {
+        "key": "Key",
+        "slug": "Slug",
+        "title": "Title",
+        "description": "Description",
+        "isActive": "Active"
+      },
+      "validation": {
+        "keyRequired": "Key is required",
+        "titleRequired": "Title is required",
+        "descriptionRequired": "Description is required"
+      },
+      "modals": {
+        "createTag": "Create New Tag"
+      },
+      "messages": {
+        "created": "Tag created successfully",
+        "createError": "Failed to create tag"
       }
     }
   },
@@ -34,6 +56,28 @@
       "filters": {
         "title": "标题",
         "status": "状态"
+      },
+      "actions": {
+        "createTag": "创建标签"
+      },
+      "form": {
+        "key": "键",
+        "slug": "别名",
+        "title": "标题",
+        "description": "描述",
+        "isActive": "激活"
+      },
+      "validation": {
+        "keyRequired": "键是必需的",
+        "titleRequired": "标题是必需的",
+        "descriptionRequired": "描述是必需的"
+      },
+      "modals": {
+        "createTag": "创建新标签"
+      },
+      "messages": {
+        "created": "标签创建成功",
+        "createError": "创建标签失败"
       }
     }
   },
@@ -53,6 +97,28 @@
       "filters": {
         "title": "タイトル",
         "status": "ステータス"
+      },
+      "actions": {
+        "createTag": "タグ作成"
+      },
+      "form": {
+        "key": "キー",
+        "slug": "スラッグ",
+        "title": "タイトル",
+        "description": "説明",
+        "isActive": "有効"
+      },
+      "validation": {
+        "keyRequired": "キーは必須です",
+        "titleRequired": "タイトルは必須です",
+        "descriptionRequired": "説明は必須です"
+      },
+      "modals": {
+        "createTag": "新規タグ作成"
+      },
+      "messages": {
+        "created": "タグが正常に作成されました",
+        "createError": "タグの作成に失敗しました"
       }
     }
   },
@@ -72,6 +138,28 @@
       "filters": {
         "title": "Titre",
         "status": "Statut"
+      },
+      "actions": {
+        "createTag": "Créer un tag"
+      },
+      "form": {
+        "key": "Clé",
+        "slug": "Slug",
+        "title": "Titre",
+        "description": "Description",
+        "isActive": "Actif"
+      },
+      "validation": {
+        "keyRequired": "La clé est requise",
+        "titleRequired": "Le titre est requis",
+        "descriptionRequired": "La description est requise"
+      },
+      "modals": {
+        "createTag": "Créer un nouveau tag"
+      },
+      "messages": {
+        "created": "Tag créé avec succès",
+        "createError": "Échec de la création du tag"
       }
     }
   }

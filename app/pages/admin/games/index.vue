@@ -1,8 +1,11 @@
 <i18n src="./i18n.json"></i18n>
 
 <script setup lang="ts">
+import CreateGameModal from './components/CreateGameModal.vue'
+
 const { t } = useI18n()
-useAdminTable()
+const { refresh } = useAdminTable()
+const isGameModalOpen = ref(false)
 
 interface Game {
   id: string
@@ -140,6 +143,16 @@ const fetchData: FetchDataFn<Game> = async ({ page, limit, sort, filter }) => {
 
 <template>
   <NuxtLayout name="admin">
+    <template #navRight>
+      <UButton
+        color="neutral"
+        icon="i-lucide-plus"
+        variant="outline"
+        @click="isGameModalOpen = true"
+      >
+        {{ t('games.actions.createGame') }}
+      </UButton>
+    </template>
     <AdminTable
       ref="table"
       :columns="columns"
@@ -153,5 +166,10 @@ const fetchData: FetchDataFn<Game> = async ({ page, limit, sort, filter }) => {
         />
       </template>
     </AdminTable>
+    <CreateGameModal
+      v-model:open="isGameModalOpen"
+      :t="t"
+      @created="refresh"
+    />
   </NuxtLayout>
 </template>
