@@ -233,7 +233,7 @@ const onCancel = () => {
           :label="t('games.form.isActive')"
           name="isActive"
         >
-          <UToggle
+          <USwitch
             v-model="state.isActive"
           />
         </UFormField>
