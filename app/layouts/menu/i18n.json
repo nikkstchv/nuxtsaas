@@ -11,7 +11,9 @@
       "home": "Home",
       "auditLog": "Audit Log",
       "migration": "Data Migration",
-      "files": "Files"
+      "files": "Files",
+      "games": "Games",
+      "tags": "Tags"
     }
   },
   "zh-CN": {
@@ -26,7 +28,9 @@
       "home": "首页",
       "auditLog": "审计日志",
       "migration": "数据迁移",
-      "files": "文件管理"
+      "files": "文件管理",
+      "games": "游戏",
+      "tags": "标签"
     }
   },
   "ja": {
@@ -41,7 +45,9 @@
       "home": "ホーム",
       "auditLog": "監査ログ",
       "migration": "データ移行",
-      "files": "ファイル"
+      "files": "ファイル",
+      "games": "ゲーム",
+      "tags": "タグ"
     }
   },
   "fr": {
@@ -56,7 +62,9 @@
       "home": "Accueil",
       "auditLog": "Journal d'audit",
       "migration": "Migration de Données",
-      "files": "Fichiers"
+      "files": "Fichiers",
+      "games": "Jeux",
+      "tags": "Tags"
     }
   }
 }

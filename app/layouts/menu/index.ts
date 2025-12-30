@@ -24,6 +24,16 @@ export const getMenus = (t: TranFunction, localePath: LocalePathFunction, appRep
         to: localePath('/admin/file')
       },
       {
+        label: t('menu.games'),
+        icon: 'i-lucide-gamepad-2',
+        to: localePath('/admin/games')
+      },
+      {
+        label: t('menu.tags'),
+        icon: 'i-lucide-tag',
+        to: localePath('/admin/tags')
+      },
+      {
         label: t('menu.maintenance'),
         icon: 'i-lucide-wrench',
         children: [

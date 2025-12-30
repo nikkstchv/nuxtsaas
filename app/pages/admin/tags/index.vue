@@ -1,0 +1,151 @@
+<i18n src="./i18n.json"></i18n>
+
+<script setup lang="ts">
+const { t } = useI18n()
+useAdminTable()
+
+interface Tag {
+  id: string
+  key: string
+  slug: string | null
+  title: string
+  description: string
+  isActive: boolean
+  createdAt: Date | string
+  updatedAt: Date | string | null
+}
+
+const filters: AdminTableFilter[] = reactive([
+  {
+    name: t('tags.filters.title'),
+    field: 'title',
+    type: 'input',
+    value: undefined
+  },
+  {
+    name: t('tags.filters.status'),
+    field: 'isActive',
+    type: 'checkbox',
+    items: [
+      { label: t('tags.status.active'), id: 'true', count: 0 },
+      { label: t('tags.status.inactive'), id: 'false', count: 0 }
+    ],
+    value: []
+  },
+  {
+    name: t('global.page.createdAt'),
+    field: 'createdAt',
+    type: 'daterange',
+    value: { start: undefined, end: undefined }
+  }
+])
+
+const getActionItems = (row: Row<Tag>) => {
+  const tag = row.original
+  return [
+    {
+      type: 'label',
+      label: t('global.page.actions')
+    },
+    {
+      type: 'separator'
+    },
+    {
+      label: t('global.page.delete'),
+      icon: 'i-lucide-trash',
+      color: 'error',
+      async onSelect() {
+        // TODO: Implement delete functionality
+        console.log('Delete tag:', tag.id)
+      }
+    }
+  ]
+}
+
+const columns: AdminTableColumn<Tag>[] = [
+  {
+    accessorKey: 'id',
+    header: 'ID',
+    cell: IDColumn
+  },
+  {
+    accessorKey: 'key',
+    header: t('tags.columns.key')
+  },
+  {
+    accessorKey: 'title',
+    header: t('tags.columns.title')
+  },
+  {
+    accessorKey: 'description',
+    header: t('tags.columns.description'),
+    cell: cell => showMoreColumn(cell, 50)
+  },
+  {
+    accessorKey: 'isActive',
+    header: t('tags.columns.status')
+  },
+  {
+    accessorKey: 'createdAt',
+    header: t('global.page.createdAt'),
+    cell: dateColumn
+  },
+  {
+    id: 'actions',
+    cell: ({ row }) => actionColumn(row, getActionItems)
+  }
+]
+
+const fetchStatusCount = async (filter: FilterCondition[]) => {
+  try {
+    const statusCount = await $fetch<ColumnCount[]>('/api/admin/count/tags/isActive', {
+      query: {
+        filter: JSON.stringify(filter)
+      }
+    })
+    const statusFilter = filters[1] as FilterCheckbox
+    statusFilter.items.forEach((item) => {
+      const status = statusCount.find(status => status.column === item.id)
+      item.count = status ? status.count : 0
+    })
+  } catch (error) {
+    console.error('Failed to fetch status count:', error)
+  }
+}
+
+const fetchData: FetchDataFn<Tag> = async ({ page, limit, sort, filter }) => {
+  fetchStatusCount(filter)
+  const result = await $fetch<PageData<Tag>>('/api/admin/list/tags', {
+    query: {
+      page,
+      limit,
+      sort: JSON.stringify(sort.map((item) => {
+        return [item.field, item.order]
+      })),
+      filter: JSON.stringify(filter)
+    }
+  })
+  return {
+    data: result.data,
+    total: result.total
+  }
+}
+</script>
+
+<template>
+  <NuxtLayout name="admin">
+    <AdminTable
+      ref="table"
+      :columns="columns"
+      :filters="filters"
+      :fetch-data="fetchData"
+    >
+      <template #isActive-cell="{ row: { original } }">
+        <UBadge
+          :color="original.isActive ? 'success' : 'error'"
+          :label="original.isActive ? t('tags.status.active') : t('tags.status.inactive')"
+        />
+      </template>
+    </AdminTable>
+  </NuxtLayout>
+</template>

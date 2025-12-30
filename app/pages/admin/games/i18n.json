@@ -1,0 +1,82 @@
+{
+  "en": {
+    "games": {
+      "title": "Games Management",
+      "columns": {
+        "key": "Key",
+        "title": "Title",
+        "status": "Status",
+        "likesCount": "Likes",
+        "viewsCount": "Views"
+      },
+      "status": {
+        "active": "Active",
+        "inactive": "Inactive"
+      },
+      "filters": {
+        "title": "Title",
+        "status": "Status"
+      }
+    }
+  },
+  "zh-CN": {
+    "games": {
+      "title": "游戏管理",
+      "columns": {
+        "key": "键",
+        "title": "标题",
+        "status": "状态",
+        "likesCount": "点赞数",
+        "viewsCount": "浏览数"
+      },
+      "status": {
+        "active": "激活",
+        "inactive": "未激活"
+      },
+      "filters": {
+        "title": "标题",
+        "status": "状态"
+      }
+    }
+  },
+  "ja": {
+    "games": {
+      "title": "ゲーム管理",
+      "columns": {
+        "key": "キー",
+        "title": "タイトル",
+        "status": "ステータス",
+        "likesCount": "いいね数",
+        "viewsCount": "閲覧数"
+      },
+      "status": {
+        "active": "有効",
+        "inactive": "無効"
+      },
+      "filters": {
+        "title": "タイトル",
+        "status": "ステータス"
+      }
+    }
+  },
+  "fr": {
+    "games": {
+      "title": "Gestion des jeux",
+      "columns": {
+        "key": "Clé",
+        "title": "Titre",
+        "status": "Statut",
+        "likesCount": "J'aime",
+        "viewsCount": "Vues"
+      },
+      "status": {
+        "active": "Actif",
+        "inactive": "Inactif"
+      },
+      "filters": {
+        "title": "Titre",
+        "status": "Statut"
+      }
+    }
+  }
+}

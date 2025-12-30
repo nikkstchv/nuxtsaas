@@ -1,0 +1,78 @@
+{
+  "en": {
+    "tags": {
+      "title": "Tags Management",
+      "columns": {
+        "key": "Key",
+        "title": "Title",
+        "description": "Description",
+        "status": "Status"
+      },
+      "status": {
+        "active": "Active",
+        "inactive": "Inactive"
+      },
+      "filters": {
+        "title": "Title",
+        "status": "Status"
+      }
+    }
+  },
+  "zh-CN": {
+    "tags": {
+      "title": "标签管理",
+      "columns": {
+        "key": "键",
+        "title": "标题",
+        "description": "描述",
+        "status": "状态"
+      },
+      "status": {
+        "active": "激活",
+        "inactive": "未激活"
+      },
+      "filters": {
+        "title": "标题",
+        "status": "状态"
+      }
+    }
+  },
+  "ja": {
+    "tags": {
+      "title": "タグ管理",
+      "columns": {
+        "key": "キー",
+        "title": "タイトル",
+        "description": "説明",
+        "status": "ステータス"
+      },
+      "status": {
+        "active": "有効",
+        "inactive": "無効"
+      },
+      "filters": {
+        "title": "タイトル",
+        "status": "ステータス"
+      }
+    }
+  },
+  "fr": {
+    "tags": {
+      "title": "Gestion des tags",
+      "columns": {
+        "key": "Clé",
+        "title": "Titre",
+        "description": "Description",
+        "status": "Statut"
+      },
+      "status": {
+        "active": "Actif",
+        "inactive": "Inactif"
+      },
+      "filters": {
+        "title": "Titre",
+        "status": "Statut"
+      }
+    }
+  }
+}
